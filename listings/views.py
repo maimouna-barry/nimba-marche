@@ -4,6 +4,7 @@ from rest_framework import status
 
 from listings.models import Listing
 from listings.serializers import ListingSerializer
+from rest_framework.pagination import PageNumberPagination
 
 
 class ListingListAPIView(APIView):
@@ -11,10 +12,18 @@ class ListingListAPIView(APIView):
     def get(self, request):
         listings = Listing.objects.all()
 
-        serializer = ListingSerializer(listings, many=True)
+        paginator = PageNumberPagination()
+        paginated_listings = paginator.paginate_queryset(
+            listings,
+            request
+        )
 
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        serializer = ListingSerializer(
+            paginated_listings,
+            many=True
+        )
 
+        return paginator.get_paginated_response(serializer.data)
 
 class ListingDetailAPIView(APIView):
 

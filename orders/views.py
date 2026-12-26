@@ -3,6 +3,7 @@ from django.db import transaction
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.pagination import PageNumberPagination
 
 from orders.models import Order
 from orders.serializers import OrderSerializer
@@ -11,13 +12,23 @@ from orders.serializers import OrderSerializer
 class OrderListAPIView(APIView):
 
     def get(self, request):
-        orders = Order.objects.all().order_by("-created_at")
-        serializer = OrderSerializer(orders, many=True)
+        orders = Order.objects.all()
 
-        return Response(
-            serializer.data,
-            status=status.HTTP_200_OK
+        paginator = PageNumberPagination()
+        paginated_orders = paginator.paginate_queryset(
+            orders,
+            request
         )
+
+        serializer = OrderSerializer(
+            paginated_orders,
+            many=True
+        )
+
+        return paginator.get_paginated_response(serializer.data)
+
+
+class OrderCreateAPIView(APIView):
 
     def post(self, request):
         serializer = OrderSerializer(data=request.data)
