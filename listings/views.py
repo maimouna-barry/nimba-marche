@@ -5,6 +5,7 @@ from rest_framework import status
 from listings.models import Listing
 from listings.serializers import ListingSerializer
 from rest_framework.pagination import PageNumberPagination
+from drf_spectacular.utils import extend_schema
 
 
 class ListingListAPIView(APIView):
@@ -42,6 +43,10 @@ class ListingDetailAPIView(APIView):
 
 
 class ListingCreateAPIView(APIView):
+
+    @extend_schema(
+        request=ListingSerializer,
+    )
 
     def post(self, request):
         serializer = ListingSerializer(data=request.data)

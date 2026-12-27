@@ -7,6 +7,7 @@ from rest_framework.pagination import PageNumberPagination
 
 from orders.models import Order
 from orders.serializers import OrderSerializer
+from drf_spectacular.utils import extend_schema
 
 
 class OrderListAPIView(APIView):
@@ -29,6 +30,10 @@ class OrderListAPIView(APIView):
 
 
 class OrderCreateAPIView(APIView):
+
+    @extend_schema(
+        request=OrderSerializer,
+    )
 
     def post(self, request):
         serializer = OrderSerializer(data=request.data)
