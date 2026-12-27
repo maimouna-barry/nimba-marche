@@ -46,6 +46,8 @@ INSTALLED_APPS = [
     'vendors',
     'listings',
     'orders',
+
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -151,4 +153,6 @@ REST_FRAMEWORK = {
         'anon': '10/minute',
         'user': '20/minute',
     },
+
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
